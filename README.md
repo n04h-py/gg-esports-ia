@@ -108,7 +108,7 @@ Todo el código inicial: las 7 páginas, `styles.css`, los módulos de JavaScrip
 | Diseño | Maquetado desde el Figma de la PEC 3, con contraste ajustado en botones y textos | Interpretación libre a partir de un prompt (negro, azul eléctrico y blanco) |
 | Backend | Ninguno | Ninguno: las funciones de usuario son una demo en el navegador |
 
-### Preguntas de la comparación (borrador, reescribir con tus propias palabras)
+### Preguntas de la comparación
 - **Qué ha sido más rápido con IA:** montar la estructura de 7 páginas, las tablas de tarifas, los filtros, modales y el calendario, y la documentación (plan, agentes, skills).
 - **Qué ha sido más difícil de controlar:** los detalles visuales finos (logos recortados, alineaciones), los datos del negocio (ciudad, horario y dirección contradictorios entre fuentes) y que no se inventen cifras.
 - **Qué código se ha corregido:** el ajuste de las imágenes en las tarjetas, el centrado de títulos, el fallo de la tabla del ranking, los enlaces sin función y los `!important` del CSS (errores de la IA detectados en la revisión).
