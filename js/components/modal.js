@@ -1,0 +1,14 @@
+(()=>{const m=document.getElementById('modal');if(!m)return;
+const t=m.querySelector('#m-title'),p=m.querySelector('#m-text'),pv=m.querySelector('#m-prev'),nx=m.querySelector('#m-next'),cl=m.querySelector('#m-close');
+let list=[],i=0,from=null;
+const mi=m.querySelector('#m-img');
+const show=()=>{const e=list[i],im=e.querySelector('img');mi.hidden=!im;if(im){mi.src=im.src.replace('w=700','w=1400');mi.alt=im.alt}t.textContent=e.dataset.title||'';p.textContent=e.dataset.text||'';pv.hidden=nx.hidden=list.length<2};
+const open=e=>{from=e;const g=e.dataset.group;list=g?[...document.querySelectorAll(`[data-modal][data-group="${g}"]`)].filter(x=>!x.hidden&&!x.closest('[hidden]')):[e];i=Math.max(0,list.indexOf(e));show();m.classList.add('open');cl.focus()};
+const close=()=>{m.classList.remove('open');if(from)from.focus()};
+const go=d=>{i=(i+d+list.length)%list.length;show()};
+document.querySelectorAll('[data-modal]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();open(e)}));
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);cl.onclick=close;
+m.addEventListener('click',e=>{if(e.target===m)close()});
+document.addEventListener('keydown',e=>{if(!m.classList.contains('open'))return;
+ if(e.key==='Escape')close();if(e.key==='ArrowLeft'&&list.length>1)go(-1);if(e.key==='ArrowRight'&&list.length>1)go(1)});
+})();

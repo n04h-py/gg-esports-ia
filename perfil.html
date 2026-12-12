@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi perfil | GG eSports Granada</title><meta name="description" content="Tu perfil gamer en GG eSports: horas jugadas, ranking y mejores jugadas.">
+<meta property="og:title" content="Mi perfil | GG eSports Granada"><meta property="og:description" content="Tu perfil gamer en GG eSports: horas jugadas, ranking y mejores jugadas."><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta property="og:image" content="assets/img/og.png"><link rel="stylesheet" href="css/styles.css"></head><body><div id="loader" aria-hidden="true"><img src="assets/img/logo.png" alt="" width="240" height="120"></div><div id="progress"></div><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap"><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="GG eSports" width="88" height="44"></a>
+<button class="menu" aria-expanded="false" aria-label="Abrir menú">Menú</button>
+<nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="comunidad.html">Comunidad</a></li><li><a href="local.html">El local</a></li><li><a href="index.html#juegos">Juegos</a></li><li><a href="torneos.html" aria-current="page">Torneos</a></li><li><a href="reservas.html#tarifas">Tarifas</a></li><li><a href="reservas.html#contacto">Contacto</a></li></ul></nav>
+<a class="btn hdr-cta" href="login.html#registro">Únete a la comunidad</a></div></header>
+<main><section class="hero"><div class="wrap"><h1>Mi perfil</h1><p class="lead" id="saludo"></p><button class="btn alt" id="logout">Cerrar sesión</button></div></section>
+<div id="perfil"><section><div class="wrap grid">
+<article class="card"><h3>Horas jugadas</h3><p><strong class="big" id="st-horas">0</strong> h en el local</p></article>
+<article class="card"><h3>Posición en el ranking</h3><p><strong class="big" id="st-pos">-</strong></p></article>
+<article class="card"><h3>Jugadas subidas</h3><p><strong class="big" id="st-jug">0</strong></p></article>
+<article class="card"><h3>Votos recibidos</h3><p><strong class="big" id="st-votos">0</strong></p></article>
+<article class="card"><h3>Membresía</h3><p>Sin membresía. <a href="reservas.html#tarifas">Ver tarifas</a></p></article></div></section>
+<section class="band"><div class="wrap split"><form id="jugada"><h2>Sube tu mejor jugada</h2>
+<label for="titulo">Título</label><input id="titulo" name="titulo" required maxlength="60">
+<label for="juego">Juego</label><select id="juego" name="juego"></select>
+<label for="url">Enlace al clip (https, opcional)</label><input id="url" name="url" type="url" placeholder="https://">
+<label for="desc">Descripción</label><textarea id="desc" name="desc" rows="3" maxlength="200"></textarea>
+<p><button class="btn" type="submit">Publicar jugada</button></p><p class="err" id="j-msg" role="alert"></p></form>
+<div><h2>Juegos favoritos</h2><div id="favs"></div></div></div></section>
+<section><div class="wrap"><h2>Mis jugadas</h2><div class="grid" id="mis-jugadas"></div></div></section>
+<section class="band"><div class="wrap"><h2>Ranking GG</h2><p class="lead">Ordenado por horas jugadas en el local.</p><div id="ranking"></div></div></section>
+<section><div class="wrap grid"><article class="card"><h3>Reservas y torneos</h3><p>Tu historial aparecerá aquí cuando se conecte el backend.</p></article>
+<article class="card"><details><summary>Panel de pruebas (solo demo)</summary><p>Las horas reales las registraría el local. Aquí puedes sumar horas para probar el ranking.</p>
+<form id="demo"><label for="h">Horas a sumar</label><input id="h" name="h" type="number" min="1" max="100" value="1"><p><button class="btn alt" type="submit">Sumar</button></p></form></details></article></div></section></div></main>
+<footer><div class="wrap"><div><strong>GG eSports</strong><br>Local gaming y comunidad gamer en Granada<br>© 2026 GG eSports<br><small>Fotos de ejemplo: ELLA DON, Branden Skeli, Rodrigo Rodrigues, Alex Haney y Stem List en <a href="https://unsplash.com">Unsplash</a></small></div>
+<ul><li><a href="index.html">Inicio</a></li><li><a href="comunidad.html">Comunidad</a></li><li><a href="local.html">El local</a></li><li><a href="index.html#juegos">Juegos</a></li><li><a href="torneos.html">Torneos</a></li><li><a href="reservas.html#tarifas">Tarifas</a></li><li><a href="reservas.html#contacto">Contacto</a></li><li><a href="perfil.html">Perfil gamer</a></li><li><a href="login.html">Acceder</a></li></ul><ul><li><a href="#" data-modal data-title="Web en desarrollo" data-text="Estas herramientas estarán disponibles próximamente.">Discord</a></li><li><a href="#" data-modal data-title="Web en desarrollo" data-text="Estas herramientas estarán disponibles próximamente.">Redes sociales</a></li><li><a href="#" data-modal data-title="Web en desarrollo" data-text="Estas herramientas estarán disponibles próximamente.">Aviso legal</a></li></ul></div></footer>
+<a class="btn float" id="discord-fab" href="#" data-modal data-title="Web en desarrollo" data-text="Estas herramientas estarán disponibles próximamente.">Discord</a><button class="btn float" id="top" aria-label="Volver arriba">↑</button><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Información"><div><img id="m-img" alt="" hidden><h3 id="m-title"></h3><p id="m-text"></p><div class="m-nav"><button class="btn alt" id="m-prev">Anterior</button><button class="btn alt" id="m-next">Siguiente</button></div><button class="btn" id="m-close">Cerrar</button></div></div><script src="js/animations/particles.js" defer></script><script src="js/animations/reveal.js" defer></script><script src="js/interactions/pointer.js" defer></script><script src="js/components/ui.js" defer></script><script src="js/components/modal.js" defer></script><script src="js/components/widgets.js" defer></script><script src="js/components/booking.js" defer></script><script src="js/components/auth.js" defer></script></body></html>
